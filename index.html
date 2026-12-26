@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>A Rose in 117 Languages</title>
+  <script id="local-gift-launcher">
+    if (location.protocol === "file:") {
+      const path = location.pathname.endsWith("/dist/index.html")
+        ? "../../A Rose in 117 Languages.html"
+        : "../A Rose in 117 Languages.html";
+      const gift = new URL(path, location.href);
+      gift.search = location.search;
+      gift.hash = location.hash;
+      document.documentElement.hidden = true;
+      location.replace(gift.href);
+    }
+  </script>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500&family=Noto+Sans+Armenian:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&family=Noto+Sans+Georgian:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Hebrew:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Khmer:wght@400;500&family=Noto+Sans+Lao:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Myanmar:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Sinhala:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Thai:wght@400;500&family=Noto+Sans:wght@400;500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+</head>
+<body class="awaiting-bloom">
+  <div id="stage">
+    <section class="viewport" id="viewport">
+      <canvas id="gl"></canvas>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="chips" id="chips">
+        <span data-from="0">bud</span>
+        <span data-from="3.0">stem</span>
+        <span data-from="5.5">bloom</span>
+        <span data-from="20.0">read</span>
+        <span data-from="30.0">love</span>
+      </div>
+
+      <div class="controls" id="controls">
+        <button id="skip">skip intro ⏭</button>
+        <button id="overview">overview</button>
+        <button id="replay">↺ replay</button>
+        <button id="fs" title="fullscreen (F)">⤢ fullscreen</button>
+      </div>
+
+      <div class="explore" id="explore">
+        <div class="search">
+          <span class="ico">⌕</span>
+          <input id="q" placeholder="search a language… tamil, 사랑해, french" autocomplete="off" spellcheck="false" />
+          <div class="results" id="results"></div>
+        </div>
+        <div class="hint">drag to rotate · scroll to zoom · esc = overview · space = replay</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat big"><span id="sent">0</span><small>phrases woven</small></div>
+        <div class="stat"><span id="langs">0</span><small>languages</small></div>
+      </div>
+
+      <div class="spot" id="spot">
+        <div class="spot-k">now reading</div>
+        <div class="spot-lang" id="spotLang"></div>
+        <div class="spot-native" id="spotNative"></div>
+        <div class="spot-mean">= “i love you”</div>
+      </div>
+
+      <div class="quote" id="quote">One feeling.<br />Many languages.</div>
+
+      <button class="gift-button gift-note" id="open-note" type="button" aria-haspopup="dialog" hidden>Read my note</button>
+      <div class="track"><div class="fill" id="progress"></div></div>
+      <div class="timer" id="timer">00:00</div>
+      <section class="gift-opening" id="gift-opening" aria-labelledby="gift-heading">
+        <img class="rose-still" src="/src/rose-still.jpg" alt="The fully bloomed pink rose made of words" width="600" height="556" />
+        <div>
+          <h1 id="gift-heading">A rose for someone special.</h1>
+          <button class="gift-button" id="start-bloom" type="button" disabled>Make it bloom</button>
+          <button class="gift-button" id="open-note-fallback" type="button" aria-haspopup="dialog" hidden>Read my note</button>
+        </div>
+      </section>
+    </section>
+
+    <div class="caption">A multilingual rose — <em>I love you</em><br /><span>Explore the phrases.</span></div>
+
+  </div>
+  <dialog id="love-note" aria-labelledby="note-title">
+    <form method="dialog">
+      <button class="note-close" type="submit" aria-label="Close note">×</button>
+    </form>
+    <h2 id="note-title">A little note</h2>
+    <p>Love can be expressed in countless ways, across languages and cultures.</p>
+    <p>This rose is a small celebration of that universal feeling.</p>
+    <p class="note-ending">With love.</p>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
